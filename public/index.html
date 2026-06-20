@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>StreakUp - Login</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<div class="bg center">
+  <div class="orb orb1"></div>
+  <div class="orb orb2"></div>
+  <div class="orb orb3"></div>
+  <div class="grid-overlay"></div>
+
+  <div class="card">
+    <div class="brand">
+      <div class="brand-icon">
+        <i class="ti ti-checkbox" style="font-size:24px;color:#AFA9EC;"></i>
+      </div>
+      <div class="brand-name">Streak<span>Up</span></div>
+      <div class="brand-sub">Build habits. Earn rewards. Stay consistent.</div>
+    </div>
+
+    <div class="tabs">
+      <div class="tab active" id="tab-login" onclick="switchTab('login')">Log in</div>
+      <div class="tab" id="tab-signup" onclick="switchTab('signup')">Sign up</div>
+    </div>
+
+    <div id="login-form">
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <div class="input-wrap">
+          <i class="ti ti-mail input-icon"></i>
+          <input type="email" class="form-input" placeholder="you@email.com" id="login-email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <i class="ti ti-lock input-icon"></i>
+          <input type="password" class="form-input" placeholder="Enter your password" id="login-pass" />
+          <button class="eye-btn" type="button" onclick="toggleEye('login-pass', this)">
+            <i class="ti ti-eye"></i>
+          </button>
+        </div>
+      </div>
+      <button class="submit-btn" id="login-btn" onclick="handleLogin()">
+        <i class="ti ti-login"></i> Log in
+      </button>
+      <div class="error-msg" id="login-error"></div>
+      <div class="bottom-text">Don't have an account? <a onclick="switchTab('signup')">Sign up free</a></div>
+    </div>
+
+    <div id="signup-form" style="display:none;">
+      <div class="form-group">
+        <label class="form-label">Full name</label>
+        <div class="input-wrap">
+          <i class="ti ti-user input-icon"></i>
+          <input type="text" class="form-input" placeholder="Your name" id="signup-name" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email address</label>
+        <div class="input-wrap">
+          <i class="ti ti-mail input-icon"></i>
+          <input type="email" class="form-input" placeholder="you@email.com" id="signup-email" />
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Password</label>
+        <div class="input-wrap">
+          <i class="ti ti-lock input-icon"></i>
+          <input type="password" class="form-input" placeholder="Create a password" id="signup-pass" oninput="checkStrength(this.value)" />
+          <button class="eye-btn" type="button" onclick="toggleEye('signup-pass', this)">
+            <i class="ti ti-eye"></i>
+          </button>
+        </div>
+        <div class="strength-bar">
+          <div class="strength-seg" id="s1"></div>
+          <div class="strength-seg" id="s2"></div>
+          <div class="strength-seg" id="s3"></div>
+          <div class="strength-seg" id="s4"></div>
+        </div>
+        <div class="strength-label" id="strength-label">Enter a password</div>
+      </div>
+      <button class="submit-btn" id="signup-btn" onclick="handleSignup()">
+        <i class="ti ti-user-plus"></i> Create account
+      </button>
+      <div class="error-msg" id="signup-error"></div>
+      <div class="bottom-text">Already have an account? <a onclick="switchTab('login')">Log in</a></div>
+    </div>
+
+    <div class="success-msg" id="success-msg">
+      <div class="success-icon"><i class="ti ti-check"></i></div>
+      <div style="font-size:16px;font-weight:500;color:#fff;margin-bottom:6px;" id="success-title">Welcome back!</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.45);" id="success-sub">Redirecting to your dashboard...</div>
+    </div>
+  </div>
+</div>
+
+<script src="js/auth.js"></script>
+</body>
+</html>
